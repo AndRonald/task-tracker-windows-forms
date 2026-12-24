@@ -13,9 +13,10 @@ namespace TaskApi.Repositories.Generic
             _taskDbContext = context;
         }
 
-        public async Task<IEnumerable<T>> GetAllAsync() 
+        public async Task<IQueryable<T>> GetAllAsync() 
         {
-            return await _taskDbContext.Set<T>().ToListAsync();
+            var result = await _taskDbContext.Set<T>().ToListAsync();
+            return result.AsQueryable();
         }
 
         public async Task<T?> GetAsync(Expression<Func<T, bool>> predicate) 

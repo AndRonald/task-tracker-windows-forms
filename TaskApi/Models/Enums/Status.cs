@@ -2,7 +2,7 @@
 {
     public enum Status
     {
-        todo = 1,
+        todo = 0,
         progress = 1,
         done = 2
     }

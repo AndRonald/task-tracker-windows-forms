@@ -1,18 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using TaskApi.Dtos;
 using TaskApi.Dtos.Mappings;
+using TaskApi.Dtos.TasksDTO;
 using TaskApi.Repositories;
 
 namespace TaskApi.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class TasksController : ControllerBase
     {
         private readonly IUnitOfWork _unitOfWork;
-
-        public TasksController(IUnitOfWork unitOfWork) 
+        private readonly ILogger<TasksController> _logger;
+        public TasksController(IUnitOfWork unitOfWork, ILogger<TasksController> logger) 
         {
+            _logger = logger;
             _unitOfWork = unitOfWork;
         }
 
@@ -38,7 +39,7 @@ namespace TaskApi.Controllers
         public async Task<ActionResult<TaskResponse>> AddTask(CreateTaskRequest taskRequest) 
         {
             var newTask = await _unitOfWork.TaskRepository.CreateAsync(taskRequest.ToTaskEntity());
-            await _unitOfWork.Commit();
+            await _unitOfWork.CommitAsync();
             
             return CreatedAtRoute("GetTask", new { id = newTask.Id }, newTask.ToResponse());
         }
@@ -58,7 +59,7 @@ namespace TaskApi.Controllers
             task.Status = taskRequest.Status;
             task.UpdatedAt = DateTime.UtcNow;
 
-            await _unitOfWork.Commit();
+            await _unitOfWork.CommitAsync();
             return Ok(task.ToResponse());
         }
 
@@ -74,7 +75,7 @@ namespace TaskApi.Controllers
                 return NotFound($"Task {id}, not found!");
 
             await _unitOfWork.TaskRepository.SoftDeleteAsync(task);
-            await _unitOfWork.Commit();
+            await _unitOfWork.CommitAsync();
 
             return NoContent();
         }

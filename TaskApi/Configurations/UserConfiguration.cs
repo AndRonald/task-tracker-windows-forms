@@ -10,12 +10,14 @@ namespace TaskApi.Configurations
         public void Configure(EntityTypeBuilder<User> entity) 
         {
             entity.Property(u => u.Name)
-                  .IsRequired()
                   .HasMaxLength(50);
 
             entity.Property(u => u.Email)
                   .IsRequired()
                   .HasMaxLength(100);
+
+            entity.Property(u => u.Password)
+                  .IsRequired();
         }
     }
 }
