@@ -6,17 +6,15 @@ namespace TaskApi.Models
 {
     public class Task : ISoftDeletable
     {
-        [Key]
         public int Id { get; set; }
-        [StringLength(500)]
         public string? Description { get; set; }
-        [Required]
         public Status Status { get; set; }
-        [Required]
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
-        [Required]
         public bool IsDeleted { get; set; }
+        public string? DeletedByName { get; set; }
         public DateTime? DeletedAt { get; set; }
+        public int? UserId { get; set; }
+        public User? User { get; set; }
     }
 }

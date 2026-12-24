@@ -1,5 +1,6 @@
 ﻿using Microsoft.Identity.Client;
 using System.Reflection.Metadata.Ecma335;
+using TaskApi.Dtos.TasksDTO;
 using TaskEntity = TaskApi.Models.Task;
 namespace TaskApi.Dtos.Mappings
 {

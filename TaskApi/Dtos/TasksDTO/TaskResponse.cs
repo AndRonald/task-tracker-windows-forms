@@ -1,6 +1,6 @@
 ﻿using TaskApi.Models.Enums;
 
-namespace TaskApi.Dtos
+namespace TaskApi.Dtos.TasksDTO
 {
     public class TaskResponse
     {

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using TaskApi.Models.Enums;
 
-namespace TaskApi.Dtos
+namespace TaskApi.Dtos.TasksDTO
 {
     public class UpdateTaskRequest
     {

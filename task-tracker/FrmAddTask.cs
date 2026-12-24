@@ -23,6 +23,7 @@ namespace task_tracker
             LoadStatusWithDescription();
             _api = accessApi;
             _client = http;
+            LoadUserName();
         }
 
         private void LoadStatusWithDescription()
@@ -31,29 +32,48 @@ namespace task_tracker
             {
                 cmbTaskStatus.Items.Add(EnumExtensions.GetDescription(status));
             }
-            cmbTaskStatus.SelectedIndex = 0;
+            cmbTaskStatus.SelectedIndex = 1;
+        }
+
+        private async void LoadUserName()
+        {
+            try
+            {
+                var users = await _api.GetAllUsers();
+                
+                foreach (var user in users)
+                {
+                    cmbUsersName.Items.Add(user.Name);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading users name: " + ex.Message);
+            }
         }
 
         private async void btnAddTask_Click(object sender, EventArgs e)
         {
             try
             {
-                var task = await _api.CreateTask(new Entities.Task
+                var task = new Entities.Task
                 {
                     Description = txtDescriptionTask.Text,
                     Status = (Status)cmbTaskStatus.SelectedIndex,
                     CreatedAt = DateTime.Now,
-                    UpdatedAt = DateTime.Now,
-                });
+                    UpdatedAt = DateTime.Now
+                };
 
-                if (task.Id > 0)
-                    MessageBox.Show("To added task with success!", "success");
+                var result = await _api.CreateTask(task);
+
+                if (result.Id > 0)
+                    MessageBox.Show("Task added with success!", "success");
                 else
                     MessageBox.Show("Could not complete operation", "fail");
 
                 this.Close();
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 MessageBox.Show($"Could not complete operation: {ex.Message}");
             }
