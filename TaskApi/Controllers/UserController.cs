@@ -5,6 +5,7 @@ using TaskApi.Dtos.Mappings;
 using TaskApi.Dtos.UserDTO;
 using TaskApi.Models;
 using TaskApi.Repositories;
+using TaskApi.Services;
 
 namespace TaskApi.Controllers
 {
@@ -13,9 +14,11 @@ namespace TaskApi.Controllers
     public class UserController : ControllerBase
     {
         private readonly IUnitOfWork _unitOfWork;
-        public UserController(IUnitOfWork unit)
+        private readonly ITokenService _tokenService;
+        public UserController(IUnitOfWork unit, ITokenService tokenService)
         {
             _unitOfWork = unit;
+            _tokenService = tokenService;
         }
 
         [HttpGet]
@@ -38,7 +41,7 @@ namespace TaskApi.Controllers
         }
 
         [HttpPost("/User/Auth")]
-        public async Task<ActionResult<UserResponse>> Auth([FromBody] UserLoginRequest user)
+        public async Task<ActionResult<LoginResponse>> Auth([FromBody] UserLoginRequest user)
         {
             var userValidation = await _unitOfWork.UserRepository.GetAsync(u => user.Email == u.Email);
 
@@ -58,7 +61,16 @@ namespace TaskApi.Controllers
                 return Unauthorized(new { mensagem = "E-mail ou senha inválidos" });
             }
 
-            return Ok(new UserResponse { Id = userValidation.Id, Email = userValidation.Email, Name = userValidation.Name });
+            var token = _tokenService.GenerateToken(userValidation);
+
+            return Ok(new LoginResponse
+            { 
+                Id = userValidation.Id, 
+                Name = userValidation.Name, 
+                Email = userValidation.Email, 
+                Token = token.Token,
+                ExpiresAt = token.ExpiresAt
+            });
         }
 
         [HttpPost]
