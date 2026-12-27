@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using TaskApi.Context;
 using TaskApi.Repositories;
 using TaskApi.Repositories.Generic;
+using TaskApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,7 +14,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<TaskDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+builder.Services.AddScoped<ITokenService, TokenService>();
 
 builder.Services.AddScoped<ITaskRepository, TaskRepository>();
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
