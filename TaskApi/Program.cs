@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using TaskApi.Configurations;
 using TaskApi.Context;
 using TaskApi.Repositories;
 using TaskApi.Repositories.Generic;
@@ -27,6 +28,8 @@ if (string.IsNullOrWhiteSpace(jwtKey))
     throw new InvalidOperationException("Jwt:Key is not configured. Set it with user-secrets.");
 }
 
+builder.Services.ConfigureAuthentication(builder.Configuration);
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -37,6 +40,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
